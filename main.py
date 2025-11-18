@@ -12,8 +12,9 @@ from pathlib import Path
 
 import cv2
 
-from src.detectors import EmotionDetector, ObjectDetector
+from src.detectors import EmotionDetector, ObjectDetector, EyeStateDetector
 from src.engine import RecommendationEngine
+from src.engine.recommendation_engine import Recommendation
 from src.utils import Camera, load_config, Visualizer
 
 
@@ -42,6 +43,8 @@ class EmotionContextSystem:
             confidence_threshold=self.config["object_detection"]["confidence_threshold"],
             classes=self.config["object_detection"]["classes"]
         )
+        # Eye state detector for drowsiness
+        self.eye_detector = EyeStateDetector()
         self.recommendation_engine = RecommendationEngine(
             rules_file=self.config["recommendation_engine"]["rules_file"]
         )
@@ -65,6 +68,8 @@ class EmotionContextSystem:
         try:
             self.emotion_detector.load_model()
             self.object_detector.load_model()
+            # Load eye-state models (Haar cascades)
+            self.eye_detector.load_model()
         except Exception as e:
             print(f"Error loading models: {e}")
             return False
@@ -101,6 +106,19 @@ class EmotionContextSystem:
         recommendation = self.recommendation_engine.get_recommendation(
             dominant_emotion, object_labels
         )
+
+        # Eye closure heuristic: recommend rest if eyes closed for a while
+        eye_state = self.eye_detector.detect(frame)
+        if eye_state.drowsy:
+            # Override with high-priority drowsiness recommendation
+            rec_text = "Eyes appear closed. Consider a short rest or nap."
+            recommendation = Recommendation(
+                text=rec_text,
+                priority=0,
+                emotion=dominant_emotion or "neutral",
+                matched_objects=[],
+                confidence=1.0,
+            )
 
         return emotions, objects, recommendation
 
