@@ -1,0 +1,84 @@
+# Recommendation Rules Configuration
+# Define context-aware recommendations based on emotion + object combinations
+
+rules:
+  # Happy person scenarios
+  - emotion: happy
+    objects: [book]
+    recommendation: "Great mood for learning! Consider starting a new chapter."
+    priority: 1
+
+  - emotion: happy
+    objects: [laptop, computer]
+    recommendation: "Perfect time for creative work or connecting with friends!"
+    priority: 1
+
+  - emotion: happy
+    objects: [cup, bottle]
+    recommendation: "Enjoying your drink! Stay hydrated!"
+    priority: 2
+
+  # Sad person scenarios
+  - emotion: sad
+    objects: [phone, cell phone]
+    recommendation: "Consider calling a friend or loved one."
+    priority: 1
+
+  - emotion: sad
+    objects: [book]
+    recommendation: "Reading can be a great escape. Try something uplifting!"
+    priority: 2
+
+  # Stressed/Angry scenarios
+  - emotion: angry
+    objects: [laptop, computer]
+    recommendation: "Consider taking a short break. A 5-minute walk helps!"
+    priority: 1
+
+  - emotion: angry
+    objects: [cup, bottle]
+    recommendation: "Take a deep breath. Hydration helps manage stress."
+    priority: 2
+
+  # Neutral scenarios
+  - emotion: neutral
+    objects: [book]
+    recommendation: "Good time for focused reading or study."
+    priority: 3
+
+  - emotion: neutral
+    objects: [laptop, computer]
+    recommendation: "Ready for productive work!"
+    priority: 3
+
+  # Fear scenarios
+  - emotion: fear
+    objects: [phone, cell phone]
+    recommendation: "If you need help, your phone is right there."
+    priority: 1
+
+  # Default recommendations by emotion only
+  - emotion: happy
+    objects: []
+    recommendation: "Keep spreading that positive energy!"
+    priority: 5
+
+  - emotion: sad
+    objects: []
+    recommendation: "It's okay to feel this way. Consider some self-care."
+    priority: 5
+
+  - emotion: angry
+    objects: []
+    recommendation: "Try some deep breathing exercises."
+    priority: 5
+
+  - emotion: neutral
+    objects: []
+    recommendation: "You seem focused. Keep it up!"
+    priority: 5
+
+  - emotion: surprise
+    objects: []
+    recommendation: "Something caught your attention!"
+    priority: 5

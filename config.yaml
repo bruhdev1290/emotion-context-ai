@@ -1,0 +1,36 @@
+# Emotion & Context-Aware AI System Configuration
+
+camera:
+  device_id: 0
+  width: 640
+  height: 480
+  fps: 30
+
+emotion_detection:
+  model: "fer"  # Options: fer, deepface
+  confidence_threshold: 0.5
+  emotions:
+    - angry
+    - disgust
+    - fear
+    - happy
+    - sad
+    - surprise
+    - neutral
+
+object_detection:
+  model: "yolov8n"  # Options: yolov8n, yolov8s, yolov8m
+  confidence_threshold: 0.5
+  classes: null  # null for all classes, or list specific ones
+
+recommendation_engine:
+  enabled: true
+  context_window: 5  # seconds to consider for context
+  rules_file: "rules.yaml"
+
+display:
+  show_fps: true
+  show_emotions: true
+  show_objects: true
+  show_recommendations: true
+  font_scale: 0.6
